@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>樱花街角 7-Eleven · 等轴漫画箱庭</title>
+  <link rel="stylesheet" href="./style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <canvas id="scene-canvas"></canvas>
+
+  <header class="hud-title" aria-label="场景标题">
+    <div class="title-badge">
+      <span class="badge-dot"></span>
+      <span>ISOMETRIC DIORAMA · 01</span>
+    </div>
+    <h1>樱花街角 7-ELEVEN</h1>
+    <p id="scene-subtitle">春日晴空 · 清新漫画风箱庭切片</p>
+  </header>
+
+  <aside class="hud-controls" aria-label="场景控制">
+    <div class="control-group">
+      <span class="group-label">时段天气</span>
+      <div class="pill-row" id="time-controls">
+        <button class="pill active" data-time="day">清新晴日</button>
+        <button class="pill" data-time="sunset">樱色黄昏</button>
+        <button class="pill" data-time="night">温柔初夜</button>
+        <button class="pill" data-time="rainyNight">春雨霓夜</button>
+      </div>
+    </div>
+
+    <div class="control-group">
+      <span class="group-label">视角机位</span>
+      <div class="pill-row" id="camera-controls">
+        <button class="pill active" data-cam="iso">等轴全景</button>
+        <button class="pill" data-cam="store">店门特写</button>
+        <button class="pill" data-cam="sakura">樱花街角</button>
+      </div>
+    </div>
+
+    <div class="control-group">
+      <span class="group-label">画面开关</span>
+      <div class="pill-row">
+        <button class="pill active" id="btn-outline" aria-pressed="true">漫画描边</button>
+        <button class="pill active" id="btn-petals" aria-pressed="true">樱花飘落</button>
+        <button class="pill" id="btn-rain" aria-pressed="false">细雨涟漪</button>
+        <button class="pill" id="btn-rotate" aria-pressed="false">缓慢旋转</button>
+      </div>
+    </div>
+  </aside>
+
+  <footer class="hud-hint">
+    左键拖拽旋转 · 滚轮缩放 · 右键平移
+  </footer>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

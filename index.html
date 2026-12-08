@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Three.js Scenes · 交互式等轴箱庭场景集</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --bg-glow-1: rgba(244, 143, 177, 0.16);
+      --bg-glow-2: rgba(96, 165, 250, 0.18);
+      --surface: rgba(18, 25, 44, 0.78);
+      --surface-hover: rgba(24, 34, 58, 0.92);
+      --border: rgba(255, 255, 255, 0.1);
+      --border-hover: rgba(255, 255, 255, 0.24);
+      --text: #f3f6fc;
+      --muted: #9aa7c2;
+      --chip-bg: rgba(255, 255, 255, 0.07);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 16% 14%, var(--bg-glow-1), transparent 42%),
+        radial-gradient(circle at 86% 20%, var(--bg-glow-2), transparent 45%),
+        var(--bg);
+      display: flex;
+      flex-direction: column;
+      line-height: 1.6;
+    }
+
+    main {
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 64px 24px 48px;
+      flex: 1;
+    }
+
+    .hero {
+      margin-bottom: 44px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #a5c4ff;
+      background: rgba(165, 196, 255, 0.1);
+      border: 1px solid rgba(165, 196, 255, 0.24);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+
+    .eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #7dd3fc;
+      box-shadow: 0 0 10px #7dd3fc;
+    }
+
+    h1 {
+      font-size: clamp(28px, 4.5vw, 44px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+
+    .lead {
+      max-width: 660px;
+      font-size: 16px;
+      color: var(--muted);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      color: inherit;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      backdrop-filter: blur(12px);
+      transition: transform 0.24s ease, border-color 0.24s ease, background 0.24s ease, box-shadow 0.24s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      background: var(--surface-hover);
+      border-color: var(--border-hover);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.36);
+    }
+
+    .banner {
+      height: 170px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .banner-sakura {
+      background: linear-gradient(135deg, #bfe3ff 0%, #f8e9f2 52%, #ffc5dc 100%);
+      color: #24324a;
+    }
+
+    .banner-winter {
+      background: linear-gradient(135deg, #07152e 0%, #16305c 56%, #ff8a3d 140%);
+      color: #f8fafc;
+    }
+
+    .banner-tag {
+      align-self: flex-start;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(6px);
+    }
+
+    .banner-sakura .banner-tag {
+      background: rgba(255, 255, 255, 0.68);
+    }
+
+    .banner-title {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .banner-sub {
+      font-size: 13px;
+      opacity: 0.86;
+    }
+
+    .card-body {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      flex: 1;
+    }
+
+    .card-desc {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      font-size: 12px;
+      color: #d6e2f5;
+      background: var(--chip-bg);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .card-footer {
+      margin-top: auto;
+      padding-top: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 14px;
+      font-weight: 600;
+      color: #93c5fd;
+    }
+
+    .card:hover .arrow {
+      transform: translateX(4px);
+    }
+
+    .arrow {
+      transition: transform 0.2s ease;
+    }
+
+    footer {
+      max-width: 1040px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 20px 24px 36px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    footer a {
+      color: #93c5fd;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="hero">
+      <div class="eyebrow">
+        <span class="eyebrow-dot"></span>
+        <span>THREE.JS r187 · PROCEDURAL DIORAMAS</span>
+      </div>
+      <h1>Three.js 交互式箱庭场景集</h1>
+      <p class="lead">
+        纯前端零构建（ES Modules + Import Map）的 Three.js 等轴微缩箱庭场景合集，几何体与纹理均为程序化生成，支持轨道交互、机位切换与实时天气/氛围调节。
+      </p>
+    </section>
+
+    <section class="grid" aria-label="场景列表">
+      <a class="card" href="./scenes/sakura-711-diorama/index.html">
+        <div class="banner banner-sakura">
+          <span class="banner-tag">ISOMETRIC DIORAMA · 01</span>
+          <div>
+            <div class="banner-title">樱花街角 7-ELEVEN</div>
+            <div class="banner-sub">Sakura 7-Eleven Corner Diorama</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <p class="card-desc">
+            正交等轴视角下的日式街角便利店漫画风箱庭，包含 7-Eleven 便利店、樱花树与花瓣粒子、街景设施以及细雨涟漪系统。
+          </p>
+          <div class="chips">
+            <span class="chip">正交等轴相机</span>
+            <span class="chip">漫画描边</span>
+            <span class="chip">4 种时段天气</span>
+            <span class="chip">樱花飘落 / 细雨涟漪</span>
+          </div>
+          <div class="card-footer">
+            <span>进入场景</span>
+            <span class="arrow">→</span>
+          </div>
+        </div>
+      </a>
+
+      <a class="card" href="./scenes/winter-diner-diorama/index.html">
+        <div class="banner banner-winter">
+          <span class="banner-tag">ISOMETRIC DIORAMA · 1958</span>
+          <div>
+            <div class="banner-title">MIDNIGHT SNOW DINER</div>
+            <div class="banner-sub">雪夜复古不锈钢餐馆箱庭</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <p class="card-desc">
+            1958 年代美式复古不锈钢餐馆冬夜微缩场景，内置程序化 PBR 纹理、室内卡座与点唱机细节、UnrealBloom 霓虹辉光、飘雪及烟囱炊烟。
+          </p>
+          <div class="chips">
+            <span class="chip">程序化 PBR 纹理</span>
+            <span class="chip">UnrealBloom 辉光</span>
+            <span class="chip">4 种雪夜氛围</span>
+            <span class="chip">4 组机位视角</span>
+          </div>
+          <div class="card-footer">
+            <span>进入场景</span>
+            <span class="arrow">→</span>
+          </div>
+        </div>
+      </a>
+    </section>
+  </main>
+
+  <footer>
+    <span>左键拖拽旋转 · 滚轮缩放 · 右键平移</span>
+    <a href="https://github.com/tangmou56/three.jsscene" target="_blank" rel="noopener noreferrer">
+      GitHub: tangmou56/three.jsscene
+    </a>
+  </footer>
+</body>
+</html>

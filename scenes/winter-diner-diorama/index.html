@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>雪夜复古餐馆 · Winter Diner Diorama</title>
+  <link rel="stylesheet" href="./style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <canvas id="scene-canvas"></canvas>
+
+  <header class="hud-title" id="hud-title" aria-label="场景标题">
+    <div class="title-badge">
+      <span class="badge-dot"></span>
+      <span>ISOMETRIC DIORAMA · 1958</span>
+    </div>
+    <h1>MIDNIGHT SNOW DINER</h1>
+    <p id="scene-subtitle">静谧雪夜 · 复古不锈钢餐馆与暖光箱庭</p>
+  </header>
+
+  <aside class="hud-controls" id="hud-controls" aria-label="场景控制">
+    <div class="control-group">
+      <span class="group-label">雪夜氛围</span>
+      <div class="pill-row" id="mood-controls">
+        <button class="pill active" data-mood="midnight">静谧雪夜</button>
+        <button class="pill" data-mood="blizzard">深冬暴雪</button>
+        <button class="pill" data-mood="sunny">冬日晴天</button>
+        <button class="pill" data-mood="dawn">破晓晨光</button>
+      </div>
+    </div>
+
+    <div class="control-group">
+      <span class="group-label">视角机位</span>
+      <div class="pill-row" id="camera-controls">
+        <button class="pill active" data-cam="iso">等轴全景</button>
+        <button class="pill" data-cam="entrance">霓虹门头</button>
+        <button class="pill" data-cam="window">暖窗卡座</button>
+        <button class="pill" data-cam="roof">屋顶雪景</button>
+      </div>
+    </div>
+
+    <div class="control-group">
+      <span class="group-label">细节开关</span>
+      <div class="pill-row">
+        <button class="pill active" id="btn-snow" aria-pressed="true">雪花飘落</button>
+        <button class="pill active" id="btn-smoke" aria-pressed="true">烟囱炊烟</button>
+        <button class="pill active" id="btn-bloom" aria-pressed="true">霓虹辉光</button>
+        <button class="pill" id="btn-rotate" aria-pressed="false">缓慢旋转</button>
+      </div>
+    </div>
+  </aside>
+
+  <button class="hud-toggle" id="btn-hud" title="显示/隐藏界面" aria-pressed="false">隐藏界面</button>
+
+  <footer class="hud-hint" id="hud-hint">
+    左键拖拽旋转 · 滚轮缩放 · 右键平移
+  </footer>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

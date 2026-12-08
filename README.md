@@ -1,2 +1,68 @@
-# three.jsscene
-some scene
+# Three.js Scene Collection (`three.jsscene`)
+
+基于 **Three.js r187**（原生 ES Modules + Import Map，零构建依赖）制作的交互式 3D 箱庭（Diorama）场景合集。所有建筑、地形、粒子与贴图均通过代码程序化生成，可直接通过静态 HTTP 服务运行或部署到 GitHub Pages。
+
+## 场景列表
+
+| 场景 | 目录 | 简介 | 交互特性 |
+| :--- | :--- | :--- | :--- |
+| **樱花街角 7-Eleven** | [`scenes/sakura-711-diorama/`](./scenes/sakura-711-diorama/) | 日式清新漫画风正交等轴箱庭切片，包含 7-Eleven 便利店、樱花树、街景道具与雨景效果 | 4 种时段天气（晴日/黄昏/初夜/春雨霓夜）、3 组机位、漫画描边/樱花/细雨/自动旋转开关 |
+| **雪夜复古餐馆（Midnight Snow Diner）** | [`scenes/winter-diner-diorama/`](./scenes/winter-diner-diorama/) | 1958 年代美式复古不锈钢餐馆冬夜箱庭，包含程序化 PBR 纹理、室内暖光卡座与点唱机、霓虹辉光与雪松地形 | 4 种雪夜氛围（静谧雪夜/深冬暴雪/冬日晴天/破晓晨光）、4 组机位、雪花/炊烟/Bloom/自动旋转与隐藏 HUD |
+
+## 目录结构
+
+```text
+three.jsscene/
+├── index.html                        # 场景导航展示页（可直接作为 GitHub Pages 入口）
+├── README.md
+└── scenes/
+    ├── sakura-711-diorama/           # 樱花街角 7-Eleven 等轴漫画箱庭
+    │   ├── index.html
+    │   ├── style.css
+    │   └── src/
+    │       ├── main.js
+    │       ├── palette.js
+    │       └── diorama/
+    │           ├── baseSlice.js
+    │           ├── rainSystem.js
+    │           ├── sakuraTrees.js
+    │           ├── store711.js
+    │           └── streetProps.js
+    └── winter-diner-diorama/         # 雪夜复古餐馆箱庭
+        ├── index.html
+        ├── style.css
+        └── src/
+            ├── main.js
+            ├── textures.js
+            └── diorama/
+                ├── atmosphere.js
+                ├── diner.js
+                ├── foliage.js
+                ├── snowMaterial.js
+                └── terrain.js
+```
+
+## 本地运行
+
+由于场景使用原生 ES Modules（`type="module"`），请通过本地静态服务器打开（不要直接双击 `file://` 打开）：
+
+```bash
+# 方式 1：Python 3
+python -m http.server 8080
+
+# 方式 2：Node.js (npx)
+npx serve .
+```
+
+启动后在浏览器访问：
+
+- 场景目录主页：`http://localhost:8080/`
+- 樱花街角 7-Eleven：`http://localhost:8080/scenes/sakura-711-diorama/`
+- 雪夜复古餐馆：`http://localhost:8080/scenes/winter-diner-diorama/`
+
+## 操作说明
+
+- **左键拖拽**：旋转视角
+- **滚轮**：缩放场景
+- **右键拖拽**：平移视角
+- **右侧面板**：切换天气/时段氛围、机位视角及特效开关
