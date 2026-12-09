@@ -146,6 +146,11 @@
       color: #fff1e2;
     }
 
+    .banner-rain-alley {
+      background: linear-gradient(0deg, #090f1de6, #090f1d22), url("./scenes/rain-alley/assets/entrance.webp") center 48% / cover;
+      color: #fff4df;
+    }
+
     .banner-tag {
       align-self: flex-start;
       font-size: 11px;
@@ -253,7 +258,7 @@
       </div>
       <h1>Three.js 交互式箱庭场景集</h1>
       <p class="lead">
-        纯前端零构建（ES Modules + Import Map）的 Three.js 等轴微缩箱庭场景合集，几何体与纹理均为程序化生成，支持轨道交互、机位切换与实时天气/氛围调节。
+        纯前端零构建（ES Modules + Import Map）的 Three.js 等轴微缩箱庭场景合集，包含程序化微缩箱庭与 Blender 场景，支持视角交互、机位切换和实时天气效果。
       </p>
     </section>
 
@@ -374,6 +379,28 @@
             <span class="chip">动态人车</span>
             <span class="chip">3 组机位视角</span>
             <span class="chip">单文件离线运行</span>
+          </div>
+          <div class="card-footer">
+            <span>进入场景</span>
+            <span class="arrow">→</span>
+          </div>
+        </div>
+      </a>
+
+      <a class="card" href="./scenes/rain-alley/">
+        <div class="banner banner-rain-alley">
+          <span class="banner-tag">实时 3D</span>
+          <div>
+            <div class="banner-title">雨巷</div>
+            <div class="banner-sub">Rain Alley · 山城夜雨</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <p class="card-desc">沿湿石路穿过灯笼摇曳的古巷，抬镜望向雨雾中的双桥和金楼。可自由查看，也可播放带音效的运镜。</p>
+          <div class="chips">
+            <span class="chip">自由查看</span>
+            <span class="chip">25 秒运镜</span>
+            <span class="chip">60 fps 原渲染</span>
           </div>
           <div class="card-footer">
             <span>进入场景</span>

@@ -1,6 +1,6 @@
 # Three.js Scene Collection (`three.jsscene`)
 
-基于 **Three.js r187** 制作的交互式 3D 箱庭（Diorama）场景合集。建筑、地形、粒子与贴图通过代码程序化生成，支持直接通过 GitHub Pages 在线浏览。场景可直接由静态站点提供，无需在本地构建。
+基于 **Three.js r187** 制作的交互式 3D 箱庭（Diorama）场景合集。包含程序化场景和 Blender 导出的雨巷，支持直接通过 GitHub Pages 在线浏览。场景可直接由静态站点提供，无需在本地构建。
 
 ## 在线浏览（GitHub Pages）
 
@@ -10,6 +10,7 @@
 - **雪夜纽约街景（Snowy Night NYC Street Diorama）**：https://tangmou56.github.io/three.jsscene/scenes/snowy-street-diorama/
 - **圣诞壁炉像素高斯喷溅（Christmas Fireplace Pixel-Art Splat）**：https://tangmou56.github.io/three.jsscene/scenes/christmas-fireplace-splat/
 - **雨夜山城（重庆夜市）**：https://tangmou56.github.io/three.jsscene/scenes/chongqing-night-market/
+- **雨巷（Rain Alley）**：https://tangmou56.github.io/three.jsscene/scenes/rain-alley/
 
 ## 场景列表
 
@@ -20,6 +21,7 @@
 | **雪夜纽约街景（Snowy Night NYC Street Diorama）** | [在线打开](https://tangmou56.github.io/three.jsscene/scenes/snowy-street-diorama/) | [`scenes/snowy-street-diorama/`](./scenes/snowy-street-diorama/) | 冬夜废土纽约街角微缩箱庭，包含零重复砖墙与古典挑檐、差异化破损窗户、楼顶木质水塔、翻覆黄色出租车完整底盘及 3D 雕塑积雪 | 4 组机位（标准视角/出租车特写/水塔与楼顶/街景纵深）、降雪粒子/路灯辉光/自动环绕开关与可折叠 HUD |
 | **圣诞壁炉像素高斯喷溅（Christmas Fireplace Splat）** | [在线打开](https://tangmou56.github.io/three.jsscene/scenes/christmas-fireplace-splat/) | [`scenes/christmas-fireplace-splat/`](./scenes/christmas-fireplace-splat/) | SDF 程序化雕塑烘焙 254,489 点 3D 高斯喷溅，结合 WebGL 2 像素化与 4×4 Bayer 有序抖动，还原温暖圣诞壁炉、圣诞树、睡猫与礼盒 | 像素喷溅 / 原始 3DGS / 对比分屏模式、5 档像素分辨率（最高 960×640）、抖动与调色板量化调节、实时动态火焰与 `.ply` 模型下载 |
 | **雨夜山城（重庆夜市）** | [在线打开](https://tangmou56.github.io/three.jsscene/scenes/chongqing-night-market/) | [`scenes/chongqing-night-market/`](./scenes/chongqing-night-market/) | 重庆老楼与沿街夜市，含三渲二轮廓、店铺内景、雨后积水和烤摊烟雾 | 行人步态、车辆循环行驶、3 组机位、自动环绕与轮廓线开关 |
+| **雨巷（Rain Alley）** | [在线打开](https://tangmou56.github.io/three.jsscene/scenes/rain-alley/) | [`scenes/rain-alley/`](./scenes/rain-alley/) | 金楼、双桥与湿石古巷的 Blender 场景 | 自由查看、3 组机位、25 秒有声运镜与 60 fps 原渲染 |
 
 ## 目录结构
 
@@ -71,6 +73,7 @@ three.jsscene/
     │       ├── street-props.js
     │       ├── taxi.js
     │       └── textures.js
+    ├── rain-alley/                  # 雨巷三维场景、运镜与渲染视频
     └── winter-diner-diorama/         # 雪夜复古餐馆箱庭
         ├── index.html
         ├── style.css
@@ -105,6 +108,7 @@ npx serve .
 - 雪夜纽约街景：`http://localhost:8080/scenes/snowy-street-diorama/`
 - 圣诞壁炉像素高斯喷溅：`http://localhost:8080/scenes/christmas-fireplace-splat/`
 - 雨夜山城：`http://localhost:8080/scenes/chongqing-night-market/`
+- 雨巷：`http://localhost:8080/scenes/rain-alley/`
 
 ## 操作说明
 
