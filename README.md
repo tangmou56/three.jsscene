@@ -12,6 +12,7 @@
 - **雨夜山城（重庆夜市）**：https://tangmou56.github.io/three.jsscene/scenes/chongqing-night-market/
 - **雨巷（Rain Alley）**：https://tangmou56.github.io/three.jsscene/scenes/rain-alley/
 - **江畔烟火**：https://tangmou56.github.io/three.jsscene/scenes/riverside-fireworks/
+- **旧日客厅**：https://tangmou56.github.io/three.jsscene/scenes/retro-living-room/
 
 ## 场景列表
 
@@ -24,6 +25,7 @@
 | **雨夜山城（重庆夜市）** | [在线打开](https://tangmou56.github.io/three.jsscene/scenes/chongqing-night-market/) | [`scenes/chongqing-night-market/`](./scenes/chongqing-night-market/) | 重庆老楼与沿街夜市，含三渲二轮廓、店铺内景、雨后积水和烤摊烟雾 | 行人步态、车辆循环行驶、3 组机位、自动环绕与轮廓线开关 |
 | **雨巷（Rain Alley）** | [在线打开](https://tangmou56.github.io/three.jsscene/scenes/rain-alley/) | [`scenes/rain-alley/`](./scenes/rain-alley/) | 金楼、双桥与湿石古巷的 Blender 场景 | 自由查看、3 组机位、25 秒有声运镜与 60 fps 原渲染 |
 | **江畔烟火** | [在线打开](https://tangmou56.github.io/three.jsscene/scenes/riverside-fireworks/) | [`scenes/riverside-fireworks/`](./scenes/riverside-fireworks/) | 江景客厅与露台的卡通箱庭，含烟花和江面倒影 | 晴、阴、雨、雪与烟花夜，家具网格吸附、旋转与堆叠，慢速环绕 |
+| **旧日客厅** | [在线打开](https://tangmou56.github.io/three.jsscene/scenes/retro-living-room/) | [`scenes/retro-living-room/`](./scenes/retro-living-room/) | 三渲二等轴客厅，含砖砌壁炉、碎花布艺、CRT 电视与复古电脑 | 旋转缩放、全景与三组近景、描边和夜灯开关 |
 
 ## 目录结构
 
@@ -32,6 +34,8 @@ three.jsscene/
 ├── index.html                        # 场景导航展示页（可直接作为 GitHub Pages 入口）
 ├── README.md
 └── scenes/
+    ├── retro-living-room/            # 旧日客厅（单文件 HTML）
+    │   └── index.html
     ├── riverside-fireworks/          # 江畔烟火（单文件 HTML）
     │   └── index.html
     ├── chongqing-night-market/       # 雨夜山城（单文件 HTML）
@@ -94,7 +98,7 @@ three.jsscene/
 
 ## 本地运行
 
-《江畔烟火》和《雨夜山城》的场景 `index.html` 可直接双击离线打开。场景总览及使用原生 ES Modules（`type="module"`）的场景可通过本地静态服务器打开。
+《旧日客厅》《江畔烟火》和《雨夜山城》的场景 `index.html` 可直接双击离线打开。也可以通过本地静态服务器浏览场景总览和各场景。
 
 ```bash
 # 方式 1：Python 3
@@ -114,6 +118,7 @@ npx serve .
 - 雨夜山城：`http://localhost:8080/scenes/chongqing-night-market/`
 - 雨巷：`http://localhost:8080/scenes/rain-alley/`
 - 江畔烟火：`http://localhost:8080/scenes/riverside-fireworks/`
+- 旧日客厅：`http://localhost:8080/scenes/retro-living-room/`
 
 ## 操作说明
 
