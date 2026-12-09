@@ -7,6 +7,7 @@
 - **场景总览主页**：https://tangmou56.github.io/three.jsscene/
 - **樱花街角 7-Eleven**：https://tangmou56.github.io/three.jsscene/scenes/sakura-711-diorama/
 - **雪夜复古餐馆（Midnight Snow Diner）**：https://tangmou56.github.io/three.jsscene/scenes/winter-diner-diorama/
+- **雪夜纽约街景（Snowy Night NYC Street Diorama）**：https://tangmou56.github.io/three.jsscene/scenes/snowy-street-diorama/
 
 ## 场景列表
 
@@ -14,6 +15,7 @@
 | :--- | :--- | :--- | :--- | :--- |
 | **樱花街角 7-Eleven** | [在线打开](https://tangmou56.github.io/three.jsscene/scenes/sakura-711-diorama/) | [`scenes/sakura-711-diorama/`](./scenes/sakura-711-diorama/) | 日式清新漫画风正交等轴箱庭切片，包含 7-Eleven 便利店、樱花树、街景道具与雨景效果 | 4 种时段天气（晴日/黄昏/初夜/春雨霓夜）、3 组机位、漫画描边/樱花/细雨/自动旋转开关 |
 | **雪夜复古餐馆（Midnight Snow Diner）** | [在线打开](https://tangmou56.github.io/three.jsscene/scenes/winter-diner-diorama/) | [`scenes/winter-diner-diorama/`](./scenes/winter-diner-diorama/) | 1958 年代美式复古不锈钢餐馆冬夜箱庭，包含程序化 PBR 纹理、室内暖光卡座与点唱机、霓虹辉光与雪松地形 | 4 种雪夜氛围（静谧雪夜/深冬暴雪/冬日晴天/破晓晨光）、4 组机位、雪花/炊烟/Bloom/自动旋转与隐藏 HUD |
+| **雪夜纽约街景（Snowy Night NYC Street Diorama）** | [在线打开](https://tangmou56.github.io/three.jsscene/scenes/snowy-street-diorama/) | [`scenes/snowy-street-diorama/`](./scenes/snowy-street-diorama/) | 冬夜废土纽约街角微缩箱庭，包含零重复砖墙与古典挑檐、差异化破损窗户、楼顶木质水塔、翻覆黄色出租车完整底盘及 3D 雕塑积雪 | 4 组机位（标准视角/出租车特写/水塔与楼顶/街景纵深）、降雪粒子/路灯辉光/自动环绕开关与可折叠 HUD |
 
 ## 目录结构
 
@@ -34,6 +36,20 @@ three.jsscene/
     │           ├── sakuraTrees.js
     │           ├── store711.js
     │           └── streetProps.js
+    ├── snowy-street-diorama/         # 雪夜纽约街景微缩箱庭
+    │   ├── index.html
+    │   ├── style.css
+    │   └── src/
+    │       ├── main.js
+    │       ├── buildings.js
+    │       ├── geometry-helpers.js
+    │       ├── materials.js
+    │       ├── post-grading.js
+    │       ├── snow.js
+    │       ├── snow-details.js
+    │       ├── street-props.js
+    │       ├── taxi.js
+    │       └── textures.js
     └── winter-diner-diorama/         # 雪夜复古餐馆箱庭
         ├── index.html
         ├── style.css
@@ -65,6 +81,7 @@ npx serve .
 - 场景目录主页：`http://localhost:8080/`
 - 樱花街角 7-Eleven：`http://localhost:8080/scenes/sakura-711-diorama/`
 - 雪夜复古餐馆：`http://localhost:8080/scenes/winter-diner-diorama/`
+- 雪夜纽约街景：`http://localhost:8080/scenes/snowy-street-diorama/`
 
 ## 操作说明
 

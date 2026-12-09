@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Snowy Night NYC Street Diorama — Three.js</title>
+  <link rel="stylesheet" href="./style.css" />
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <canvas id="scene-canvas"></canvas>
+
+  <div class="hud" id="hud">
+    <div class="hud-header">
+      <div class="hud-title">
+        <span class="dot"></span>
+        <span>WINTER STREET DIORAMA</span>
+      </div>
+      <button id="toggle-hud" class="icon-btn" title="折叠面板">−</button>
+    </div>
+    <div class="hud-body" id="hud-body">
+      <div class="cam-grid">
+        <button class="cam-btn active" data-cam="hero">标准视角</button>
+        <button class="cam-btn" data-cam="taxi">出租车特写</button>
+        <button class="cam-btn" data-cam="tower">水塔与楼顶</button>
+        <button class="cam-btn" data-cam="street">街景纵深</button>
+      </div>
+      <div class="toggles">
+        <label class="toggle-row">
+          <span>降雪粒子</span>
+          <input type="checkbox" id="opt-snow" checked />
+        </label>
+        <label class="toggle-row">
+          <span>路灯辉光</span>
+          <input type="checkbox" id="opt-bloom" checked />
+        </label>
+        <label class="toggle-row">
+          <span>缓慢环绕</span>
+          <input type="checkbox" id="opt-orbit" />
+        </label>
+      </div>
+      <div class="hint">左键旋转 · 右键平移 · 滚轮缩放</div>
+    </div>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
