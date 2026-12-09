@@ -1,0 +1,10 @@
+{
+  "name": "christmas-pixel-splat",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Pixel-Art 3D Gaussian Splatting Christmas Fireplace Diorama (Ink Studio / @JungleSilicon SDF-to-Splat workflow)",
+  "scripts": {
+    "render": "node src/render-cli.mjs",
+    "serve": "node src/serve.mjs"
+  }
+}

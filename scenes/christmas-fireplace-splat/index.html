@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <title>圣诞壁炉 · Christmas Fireplace</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: system-ui, "Microsoft YaHei", sans-serif;
+      color: #fff3e1;
+      background: #000;
+      --muted: #d1bda8;
+      --accent: #ffc186;
+      --line: #ffe1ba30;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    canvas {
+      position: fixed; inset: 0; width: 100%; height: 100%;
+      image-rendering: pixelated; touch-action: none; cursor: grab;
+    }
+    canvas:active { cursor: grabbing; }
+    .hud {
+      position: fixed; top: 16px; left: 16px;
+      width: min(292px, calc(100vw - 32px));
+      max-height: calc(100dvh - 32px); overflow: auto;
+      border: 1px solid var(--line); border-radius: 14px;
+      background: #1d1511da; backdrop-filter: blur(14px);
+      box-shadow: 0 8px 32px #0008;
+      font-size: 13px;
+    }
+    summary { padding: 12px; cursor: pointer; color: var(--accent); }
+    summary strong { color: #fff3e1; font-weight: 650; }
+    summary small { margin-inline-start: 6px; color: var(--muted); }
+    .controls { display: grid; gap: 10px; padding: 0 12px 12px; }
+    .modes { display: grid; grid-template-columns: 1fr 1.1fr .77fr; gap: 4px; }
+    button, select, .download {
+      border: 1px solid var(--line); border-radius: 7px;
+      background: #fff1da0b; color: inherit; font: inherit;
+      padding: 6px 7px; min-height: 34px; cursor: pointer;
+    }
+    button:hover, .download:hover { background: #fff1da21; }
+    button[aria-pressed="true"] { color: #1c1108; background: var(--accent); }
+    :focus-visible { outline: 2px solid #ffce9f; outline-offset: 2px; }
+    .modes span { display: block; }
+    .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .dither { display: grid; gap: 4px; }
+    input { accent-color: var(--accent); margin: 0; cursor: pointer; }
+    input[type="checkbox"] { width: 18px; height: 18px; }
+    .download { display: inline-grid; place-items: center; text-decoration: none; }
+    .actions { display: grid; grid-template-columns: 1.6fr 1fr; gap: 5px; }
+    .stats { border-top: 1px solid var(--line); padding-top: 8px; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .message {
+      position: fixed; top: 55%; left: 50%; transform: translate(-50%, -50%);
+      max-width: calc(100vw - 32px); width: max-content;
+      text-align: center; color: var(--muted); margin: 0;
+      padding: 10px 14px; border-radius: 8px; background: #1d1511e8;
+    }
+    .split { position: fixed; inset: 0; pointer-events: none; }
+    .split::before { content: ""; position: absolute; inset: 0 auto 0 50%; width: 1px; background: #ffe1ba55; }
+    .split span {
+      position: absolute; bottom: 16px; left: 25%; transform: translateX(-50%);
+      padding: 5px 9px; border-radius: 6px; background: #1d1511da; font-size: 12px;
+      white-space: nowrap;
+    }
+    .split span + span { left: 75%; }
+    [hidden] { display: none !important; }
+  </style>
+  <script type="module" src="./viewer.js"></script>
+</head>
+<body>
+  <canvas id="scene" aria-label="圣诞壁炉三维场景 · Interactive Christmas fireplace diorama"></canvas>
+  <div id="split" class="split" hidden><span>像素喷溅 · Pixel-Art</span><span>原始高斯点 · Raw 3DGS</span></div>
+  <p id="message" class="message" role="status">加载场景… Loading scene…</p>
+  <details class="hud" open>
+    <summary><strong>圣诞壁炉</strong><small lang="en">Christmas Fireplace</small></summary>
+    <div class="controls">
+      <div class="modes" role="group" aria-label="渲染模式 · Render mode">
+        <button type="button" data-mode="pixel" aria-pressed="true"><span>像素喷溅</span><span>Pixel-Art</span></button>
+        <button type="button" data-mode="raw" aria-pressed="false"><span>原始高斯点</span><span>Raw 3DGS</span></button>
+        <button type="button" data-mode="split" aria-pressed="false"><span>对比分屏</span><span>Split</span></button>
+      </div>
+      <label class="row">像素分辨率 · Resolution
+        <select id="resolution">
+          <option value="360x240">360×240</option>
+          <option value="480x320">480×320</option>
+          <option value="640x426" selected>640×426</option>
+          <option value="768x512">768×512</option>
+          <option value="960x640">960×640</option>
+        </select>
+      </label>
+      <div class="dither">
+        <label class="row" for="dither">抖动强度 · Dither <output id="dither-value" for="dither">65%</output></label>
+        <input id="dither" type="range" min="0" max="100" value="65">
+      </div>
+      <label class="row">调色板量化 · Palette <input id="palette" type="checkbox" checked></label>
+      <label class="row">播放动画 · Animate <input id="animate" type="checkbox" checked></label>
+      <div class="actions">
+        <button id="reset" type="button">重置等轴视角 · Reset</button>
+        <a class="download" href="./scene.ply" download>下载 · .ply</a>
+      </div>
+      <div class="row stats"><span id="fps">— FPS</span><span id="count">— 点 · Splats</span></div>
+    </div>
+  </details>
+</body>
+</html>

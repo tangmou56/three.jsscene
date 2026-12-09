@@ -8,6 +8,7 @@
 - **樱花街角 7-Eleven**：https://tangmou56.github.io/three.jsscene/scenes/sakura-711-diorama/
 - **雪夜复古餐馆（Midnight Snow Diner）**：https://tangmou56.github.io/three.jsscene/scenes/winter-diner-diorama/
 - **雪夜纽约街景（Snowy Night NYC Street Diorama）**：https://tangmou56.github.io/three.jsscene/scenes/snowy-street-diorama/
+- **圣诞壁炉像素高斯喷溅（Christmas Fireplace Pixel-Art Splat）**：https://tangmou56.github.io/three.jsscene/scenes/christmas-fireplace-splat/
 
 ## 场景列表
 
@@ -16,6 +17,7 @@
 | **樱花街角 7-Eleven** | [在线打开](https://tangmou56.github.io/three.jsscene/scenes/sakura-711-diorama/) | [`scenes/sakura-711-diorama/`](./scenes/sakura-711-diorama/) | 日式清新漫画风正交等轴箱庭切片，包含 7-Eleven 便利店、樱花树、街景道具与雨景效果 | 4 种时段天气（晴日/黄昏/初夜/春雨霓夜）、3 组机位、漫画描边/樱花/细雨/自动旋转开关 |
 | **雪夜复古餐馆（Midnight Snow Diner）** | [在线打开](https://tangmou56.github.io/three.jsscene/scenes/winter-diner-diorama/) | [`scenes/winter-diner-diorama/`](./scenes/winter-diner-diorama/) | 1958 年代美式复古不锈钢餐馆冬夜箱庭，包含程序化 PBR 纹理、室内暖光卡座与点唱机、霓虹辉光与雪松地形 | 4 种雪夜氛围（静谧雪夜/深冬暴雪/冬日晴天/破晓晨光）、4 组机位、雪花/炊烟/Bloom/自动旋转与隐藏 HUD |
 | **雪夜纽约街景（Snowy Night NYC Street Diorama）** | [在线打开](https://tangmou56.github.io/three.jsscene/scenes/snowy-street-diorama/) | [`scenes/snowy-street-diorama/`](./scenes/snowy-street-diorama/) | 冬夜废土纽约街角微缩箱庭，包含零重复砖墙与古典挑檐、差异化破损窗户、楼顶木质水塔、翻覆黄色出租车完整底盘及 3D 雕塑积雪 | 4 组机位（标准视角/出租车特写/水塔与楼顶/街景纵深）、降雪粒子/路灯辉光/自动环绕开关与可折叠 HUD |
+| **圣诞壁炉像素高斯喷溅（Christmas Fireplace Splat）** | [在线打开](https://tangmou56.github.io/three.jsscene/scenes/christmas-fireplace-splat/) | [`scenes/christmas-fireplace-splat/`](./scenes/christmas-fireplace-splat/) | SDF 程序化雕塑烘焙 254,489 点 3D 高斯喷溅，结合 WebGL 2 像素化与 4×4 Bayer 有序抖动，还原温暖圣诞壁炉、圣诞树、睡猫与礼盒 | 像素喷溅 / 原始 3DGS / 对比分屏模式、5 档像素分辨率（最高 960×640）、抖动与调色板量化调节、实时动态火焰与 `.ply` 模型下载 |
 
 ## 目录结构
 
@@ -24,6 +26,21 @@ three.jsscene/
 ├── index.html                        # 场景导航展示页（可直接作为 GitHub Pages 入口）
 ├── README.md
 └── scenes/
+    ├── christmas-fireplace-splat/    # 圣诞壁炉像素风 3D 高斯喷溅（254,489 点）
+    │   ├── index.html
+    │   ├── viewer.js
+    │   ├── scene.splats
+    │   ├── scene.ply
+    │   ├── renders/
+    │   └── src/
+    │       ├── sdf.js
+    │       ├── baker.js
+    │       ├── scene-fireplace.js
+    │       ├── scene-tree.js
+    │       ├── scene-cat-gifts.js
+    │       ├── scene.js
+    │       ├── render-cli.mjs
+    │       └── serve.mjs
     ├── sakura-711-diorama/           # 樱花街角 7-Eleven 等轴漫画箱庭
     │   ├── index.html
     │   ├── style.css
@@ -82,6 +99,7 @@ npx serve .
 - 樱花街角 7-Eleven：`http://localhost:8080/scenes/sakura-711-diorama/`
 - 雪夜复古餐馆：`http://localhost:8080/scenes/winter-diner-diorama/`
 - 雪夜纽约街景：`http://localhost:8080/scenes/snowy-street-diorama/`
+- 圣诞壁炉像素高斯喷溅：`http://localhost:8080/scenes/christmas-fireplace-splat/`
 
 ## 操作说明
 
