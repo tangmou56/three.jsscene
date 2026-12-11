@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Twilight Forest Campfire Diorama — Three.js Level Editor</title>
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <canvas id="scene-canvas"></canvas>
+
+  <!-- 3D-Projected Floating Entity Pin Labels Layer -->
+  <div id="pin-labels-layer" class="pin-labels-layer"></div>
+
+  <!-- Top-left Mode Switcher -->
+  <div id="mode-bar" class="mode-bar">
+    <button id="mode-view" class="mode-btn active" title="左键旋转镜头">浏览模式</button>
+    <button id="mode-edit" class="mode-btn" title="进入分块衍生关卡编辑器 (快捷键 E)">地图编辑器</button>
+  </div>
+
+  <!-- Left Map Editor Panel -->
+  <div id="editor-panel" class="editor-panel hidden">
+    <div class="hud-header">
+      <span class="hud-dot editor-dot"></span>
+      <span class="hud-title">LEVEL EDITOR</span>
+      <span id="seed-badge" class="seed-badge">#2026</span>
+    </div>
+
+    <div class="hud-body">
+      <div class="section-label">地形与生态笔刷（增量分块更新）</div>
+      <div class="brush-grid">
+        <button class="brush-btn active" data-brush="land" title="自由向任意方向延伸草地，外圈自动生长杉树与悬崖边界">
+          <span class="swatch sw-land"></span>衍生地形
+        </button>
+        <button class="brush-btn" data-brush="road" title="仅在已有地形绘制无石泥土道路">
+          <span class="swatch sw-road"></span>地面道路
+        </button>
+        <button class="brush-btn" data-brush="water" title="在地形内挖出微光池塘与溪流水域">
+          <span class="swatch sw-water"></span>水域池塘
+        </button>
+        <button class="brush-btn" data-brush="graveyard" title="墓地荒原：自动生成墓碑、石十字架与幽灵微光">
+          <span class="swatch sw-grave"></span>墓地遗迹
+        </button>
+        <button class="brush-btn" data-brush="flowers" title="缤纷野花草甸：密集像素花丛">
+          <span class="swatch sw-flower"></span>缤纷花丛
+        </button>
+        <button class="brush-btn" data-brush="ruins" title="古代石砖广场与残破石柱（适合神殿/Boss战区域）">
+          <span class="swatch sw-ruins"></span>石砖遗迹
+        </button>
+        <button class="brush-btn" data-brush="campfire" title="放置或移除带长凳的篝火营地">
+          <span class="swatch sw-fire"></span>放置篝火
+        </button>
+        <button class="brush-btn" data-brush="pin" title="点击地图放置3D实体并编写关卡批注">
+          <span class="swatch sw-pin"></span>实体批注
+        </button>
+      </div>
+      <button class="brush-btn full-width" data-brush="erase" title="擦除地形，边界自动重塑">
+        <span class="swatch sw-erase"></span>橡皮擦除地形
+      </button>
+
+      <div class="hud-row">
+        <label>笔刷半径 <span id="brush-size-val">3.0</span></label>
+        <input id="brush-size-slider" type="range" min="1.0" max="16.0" step="0.5" value="3.0" />
+      </div>
+
+      <div class="hud-row">
+        <label for="organic-toggle">自然毛边</label>
+        <input id="organic-toggle" type="checkbox" checked />
+      </div>
+
+      <div class="hud-row">
+        <label for="snap-toggle" title="绘制时自动吸附附近边缘并填充窄缝">边缘吸附填缝</label>
+        <input id="snap-toggle" type="checkbox" checked />
+      </div>
+
+      <div class="hud-row">
+        <label for="show-pins-toggle">显示批注标签</label>
+        <input id="show-pins-toggle" type="checkbox" checked />
+      </div>
+
+      <div class="divider"></div>
+      <div class="section-label">边界、道路与画布</div>
+      <div class="editor-btn-grid">
+        <button id="btn-reseed" title="使用新随机种子重新生长外圈边界">重摇边界</button>
+        <button id="btn-auto-road" title="沿当前绘制地形中轴自动生成道路">自动生路</button>
+        <button id="btn-undo" title="撤销上一步操作 (Ctrl+Z)">撤销</button>
+        <button id="btn-fit" title="缩放并居中浏览整个地图">适应视野</button>
+        <button id="btn-clear" title="清空画布从零自由绘制">清空画布</button>
+        <button id="btn-default-map" title="恢复默认中央营地地形">默认地形</button>
+      </div>
+
+      <div class="divider"></div>
+      <div class="section-label">保存与导出</div>
+      <div class="editor-btn-grid">
+        <button id="btn-save-local">暂存本地</button>
+        <button id="btn-load-local">读取存档</button>
+        <button id="btn-export-json">导出 JSON</button>
+        <button id="btn-import-json">导入 JSON</button>
+        <button id="btn-export-glb">导出 GLB</button>
+        <button id="btn-export-png">导出 PNG</button>
+      </div>
+      <input id="import-file-input" type="file" accept=".json,application/json" style="display:none" />
+
+      <div class="hud-hint">左键绘制/批注 · 右键旋转 · WASD平移</div>
+    </div>
+  </div>
+
+  <!-- Entity Annotation Modal Popover -->
+  <div id="pin-modal" class="pin-modal hidden">
+    <div class="hud-header">
+      <span class="hud-dot pin-dot"></span>
+      <span class="hud-title">实体批注编辑器</span>
+      <button id="pin-close" class="hud-min-btn">×</button>
+    </div>
+    <div class="hud-body">
+      <div class="hud-row">
+        <label for="pin-kind">实体类型</label>
+        <select id="pin-kind" class="pin-select">
+          <option value="signpost">📍 木质路标 (Signpost)</option>
+          <option value="enemy">⚔️ 怪物/遭遇 (Enemy)</option>
+          <option value="chest">💎 宝箱/掉落 (Chest)</option>
+          <option value="npc">🧙 NPC / 角色 (NPC)</option>
+          <option value="waypoint">🚩 传送/出生点 (Waypoint)</option>
+        </select>
+      </div>
+      <div class="pin-field">
+        <label for="pin-title">批注标题</label>
+        <input id="pin-title" type="text" maxlength="32" placeholder="例如：哥布林哨所 / 隐藏宝箱" />
+      </div>
+      <div class="pin-field">
+        <label for="pin-note">详细评注内容</label>
+        <textarea id="pin-note" rows="3" maxlength="300" placeholder="填写剧情触发、刷怪波次、宝箱奖励等设计备注..."></textarea>
+      </div>
+      <div class="pin-actions">
+        <button id="pin-delete" class="btn-danger">删除实体</button>
+        <button id="pin-save" class="btn-primary">保存批注</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom-right Render / Time / Weather Controls -->
+  <div id="hud" class="hud">
+    <div class="hud-header">
+      <span class="hud-dot"></span>
+      <span class="hud-title">CAMPFIRE DIORAMA</span>
+      <button id="toggle-hud" class="hud-min-btn" title="折叠面板">−</button>
+    </div>
+    <div id="hud-body" class="hud-body">
+      <div class="hud-row">
+        <label>时间</label>
+        <div class="btn-group">
+          <button data-time="dusk" class="active">暮色</button>
+          <button data-time="night">夜晚</button>
+          <button data-time="dawn">清晨</button>
+          <button data-time="day">白昼</button>
+        </div>
+      </div>
+      <div class="hud-row">
+        <label>天气</label>
+        <div class="btn-group">
+          <button data-weather="clear" class="active">晴朗</button>
+          <button data-weather="rain">雨天</button>
+          <button data-weather="snow">飘雪</button>
+        </div>
+      </div>
+      <div class="divider"></div>
+      <div class="hud-row">
+        <label>像素质感</label>
+        <div class="btn-group">
+          <button data-pixel="1">细腻</button>
+          <button data-pixel="2" class="active">复古</button>
+          <button data-pixel="3">浓像素</button>
+        </div>
+      </div>
+      <div class="hud-row">
+        <label>色阶抖动</label>
+        <input id="dither-slider" type="range" min="0" max="1" step="0.05" value="0.30" />
+      </div>
+      <div class="hud-row">
+        <label>篝火暖光</label>
+        <input id="fire-slider" type="range" min="0.4" max="1.6" step="0.05" value="1.0" />
+      </div>
+      <div class="hud-actions">
+        <button id="btn-reset">还原视角</button>
+        <button id="btn-orbit">缓速旋转</button>
+        <button id="btn-preset" title="切换回初始原图精修场景">原图场景</button>
+      </div>
+      <div id="hud-hint-view" class="hud-hint">左键旋转 · 滚轮缩放 · WASD平移</div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

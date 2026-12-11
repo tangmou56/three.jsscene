@@ -5,6 +5,7 @@
 ## 在线浏览（GitHub Pages）
 
 - **场景总览主页**：https://tangmou56.github.io/three.jsscene/
+- **暮色杉林篝火（Twilight Forest Campfire & Map Editor）**：https://tangmou56.github.io/three.jsscene/scenes/forest-campfire-diorama/
 - **月下枫庭 · 立体书贺卡**：https://tangmou56.github.io/three.jsscene/scenes/moonlight-maple-popup-card/
 - **便利店剖面**：https://tangmou56.github.io/three.jsscene/scenes/convenience-store/
 - **樱花街角 7-Eleven**：https://tangmou56.github.io/three.jsscene/scenes/sakura-711-diorama/
@@ -20,6 +21,7 @@
 
 | 场景 | 在线预览 | 目录 | 简介 | 交互特性 |
 | :--- | :--- | :--- | :--- | :--- |
+| **暮色杉林篝火** | [在线打开](https://tangmou56.github.io/three.jsscene/scenes/forest-campfire-diorama/) | [`scenes/forest-campfire-diorama/`](./scenes/forest-campfire-diorama/) | 像素手绘质感暮色杉林篝火等轴箱庭，含动态篝火火星、4 种时段与雨雪天气，并内置无限空间增量分块笔刷地图编辑器 | 衍生地形自动外扩非重复随机林崖边界、水域柔和过渡岸坡/道路/墓地/花丛/遗迹笔刷、3D 实体批注、本地存档及 JSON/GLB/PNG 导出（单文件离线运行） |
 | **月下枫庭 · 立体书贺卡** | [在线打开](https://tangmou56.github.io/three.jsscene/scenes/moonlight-maple-popup-card/) | [`scenes/moonlight-maple-popup-card/`](./scenes/moonlight-maple-popup-card/) | 27 层高清纸雕单文件立体书贺卡，火漆启封后一镜到底抽出并展开立体画卷，含动态金纹流溪、飞瀑与画外闪烁像素星尘 | 五重景深逐层穿越运镜、自由切景、4 套祝辞模板、自定义寄语链接分享与山溪雅乐开关 |
 | **便利店剖面** | [在线打开](https://tangmou56.github.io/three.jsscene/scenes/convenience-store/) | [`scenes/convenience-store/`](./scenes/convenience-store/) | 白底等距便利店，包含五排货架、双墙冷柜、鲜食柜和双入口，采用卡通光照与细描边 | 拖动旋转、滚轮或双指缩放、复位视角 |
 | **樱花街角 7-Eleven** | [在线打开](https://tangmou56.github.io/three.jsscene/scenes/sakura-711-diorama/) | [`scenes/sakura-711-diorama/`](./scenes/sakura-711-diorama/) | 日式清新漫画风正交等轴箱庭切片，包含 7-Eleven 便利店、樱花树、街景道具与雨景效果 | 4 种时段天气（晴日/黄昏/初夜/春雨霓夜）、3 组机位、漫画描边/樱花/细雨/自动旋转开关 |
@@ -38,6 +40,8 @@ three.jsscene/
 ├── index.html                        # 场景导航展示页（可直接作为 GitHub Pages 入口）
 ├── README.md
 └── scenes/
+    ├── forest-campfire-diorama/      # 暮色杉林篝火与无限分块地图编辑器（单文件 HTML + 源码）
+    │   └── index.html
     ├── moonlight-maple-popup-card/   # 月下枫庭 · 27 层立体书贺卡（单文件 HTML）
     │   └── index.html
     ├── convenience-store/            # 便利店剖面（单文件 HTML）
