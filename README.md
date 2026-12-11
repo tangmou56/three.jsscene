@@ -5,6 +5,7 @@
 ## 在线浏览（GitHub Pages）
 
 - **场景总览主页**：https://tangmou56.github.io/three.jsscene/
+- **月下枫庭 · 立体书贺卡**：https://tangmou56.github.io/three.jsscene/scenes/moonlight-maple-popup-card/
 - **便利店剖面**：https://tangmou56.github.io/three.jsscene/scenes/convenience-store/
 - **樱花街角 7-Eleven**：https://tangmou56.github.io/three.jsscene/scenes/sakura-711-diorama/
 - **雪夜复古餐馆（Midnight Snow Diner）**：https://tangmou56.github.io/three.jsscene/scenes/winter-diner-diorama/
@@ -19,6 +20,7 @@
 
 | 场景 | 在线预览 | 目录 | 简介 | 交互特性 |
 | :--- | :--- | :--- | :--- | :--- |
+| **月下枫庭 · 立体书贺卡** | [在线打开](https://tangmou56.github.io/three.jsscene/scenes/moonlight-maple-popup-card/) | [`scenes/moonlight-maple-popup-card/`](./scenes/moonlight-maple-popup-card/) | 27 层高清纸雕单文件立体书贺卡，火漆启封后一镜到底抽出并展开立体画卷，含动态金纹流溪、飞瀑与画外闪烁像素星尘 | 五重景深逐层穿越运镜、自由切景、4 套祝辞模板、自定义寄语链接分享与山溪雅乐开关 |
 | **便利店剖面** | [在线打开](https://tangmou56.github.io/three.jsscene/scenes/convenience-store/) | [`scenes/convenience-store/`](./scenes/convenience-store/) | 白底等距便利店，包含五排货架、双墙冷柜、鲜食柜和双入口，采用卡通光照与细描边 | 拖动旋转、滚轮或双指缩放、复位视角 |
 | **樱花街角 7-Eleven** | [在线打开](https://tangmou56.github.io/three.jsscene/scenes/sakura-711-diorama/) | [`scenes/sakura-711-diorama/`](./scenes/sakura-711-diorama/) | 日式清新漫画风正交等轴箱庭切片，包含 7-Eleven 便利店、樱花树、街景道具与雨景效果 | 4 种时段天气（晴日/黄昏/初夜/春雨霓夜）、3 组机位、漫画描边/樱花/细雨/自动旋转开关 |
 | **雪夜复古餐馆（Midnight Snow Diner）** | [在线打开](https://tangmou56.github.io/three.jsscene/scenes/winter-diner-diorama/) | [`scenes/winter-diner-diorama/`](./scenes/winter-diner-diorama/) | 1958 年代美式复古不锈钢餐馆冬夜箱庭，包含程序化 PBR 纹理、室内暖光卡座与点唱机、霓虹辉光与雪松地形 | 4 种雪夜氛围（静谧雪夜/深冬暴雪/冬日晴天/破晓晨光）、4 组机位、雪花/炊烟/Bloom/自动旋转与隐藏 HUD |
@@ -36,6 +38,8 @@ three.jsscene/
 ├── index.html                        # 场景导航展示页（可直接作为 GitHub Pages 入口）
 ├── README.md
 └── scenes/
+    ├── moonlight-maple-popup-card/   # 月下枫庭 · 27 层立体书贺卡（单文件 HTML）
+    │   └── index.html
     ├── convenience-store/            # 便利店剖面（单文件 HTML）
     │   └── index.html
     ├── retro-living-room/            # 旧日客厅（单文件 HTML）
@@ -102,7 +106,7 @@ three.jsscene/
 
 ## 本地运行
 
-《便利店剖面》《旧日客厅》《江畔烟火》和《雨夜山城》的场景 `index.html` 可直接双击离线打开。也可以通过本地静态服务器浏览场景总览和各场景。
+《月下枫庭 · 立体书贺卡》《便利店剖面》《旧日客厅》《江畔烟火》和《雨夜山城》的场景 `index.html` 可直接双击离线打开。也可以通过本地静态服务器浏览场景总览和各场景。
 
 ```bash
 # 方式 1：Python 3
@@ -115,6 +119,7 @@ npx serve .
 启动后在浏览器访问：
 
 - 场景目录主页：`http://localhost:8080/`
+- 月下枫庭 · 立体书贺卡：`http://localhost:8080/scenes/moonlight-maple-popup-card/`
 - 便利店剖面：`http://localhost:8080/scenes/convenience-store/`
 - 樱花街角 7-Eleven：`http://localhost:8080/scenes/sakura-711-diorama/`
 - 雪夜复古餐馆：`http://localhost:8080/scenes/winter-diner-diorama/`
