@@ -5,6 +5,7 @@
 ## 在线浏览（GitHub Pages）
 
 - **场景总览主页**：https://tangmou56.github.io/three.jsscene/
+- **深海鲸歌 · 3D 立体书贺卡（Abyssal Whale Song Pop-Up Card）**：https://tangmou56.github.io/three.jsscene/scenes/abyssal-whale-popup-card/
 - **暮色杉林篝火（Twilight Forest Campfire & Map Editor）**：https://tangmou56.github.io/three.jsscene/scenes/forest-campfire-diorama/
 - **月下枫庭 · 立体书贺卡**：https://tangmou56.github.io/three.jsscene/scenes/moonlight-maple-popup-card/
 - **便利店剖面**：https://tangmou56.github.io/three.jsscene/scenes/convenience-store/
@@ -21,6 +22,7 @@
 
 | 场景 | 在线预览 | 目录 | 简介 | 交互特性 |
 | :--- | :--- | :--- | :--- | :--- |
+| **深海鲸歌 · 立体书贺卡** | [在线打开](https://tangmou56.github.io/three.jsscene/scenes/abyssal-whale-popup-card/) | [`scenes/abyssal-whale-popup-card/`](./scenes/abyssal-whale-popup-card/) | 基于 Three.js r187 的实时 3D 深海立体书贺卡，100% 程序化仰视剪纸水波穹顶与 9 道双层立体八棱光柱，融合沉没古城、180 条摆尾鱼群、阵发细密气泡、双鳍划动座头鲸与摇曳水生植物 | 信封一镜到底拆封、五重景深 6 镜头平稳自动巡游、4 套深海祝辞预设、实时定制文案/火漆印并生成 `#card=` 分享链接、纯 Web Audio 深海声景（单文件离线运行） |
 | **暮色杉林篝火** | [在线打开](https://tangmou56.github.io/three.jsscene/scenes/forest-campfire-diorama/) | [`scenes/forest-campfire-diorama/`](./scenes/forest-campfire-diorama/) | 像素手绘质感暮色杉林篝火等轴箱庭，含动态篝火火星、4 种时段与雨雪天气，并内置无限空间增量分块笔刷地图编辑器 | 衍生地形自动外扩非重复随机林崖边界、水域柔和过渡岸坡/道路/墓地/花丛/遗迹笔刷、3D 实体批注、本地存档及 JSON/GLB/PNG 导出（单文件离线运行） |
 | **月下枫庭 · 立体书贺卡** | [在线打开](https://tangmou56.github.io/three.jsscene/scenes/moonlight-maple-popup-card/) | [`scenes/moonlight-maple-popup-card/`](./scenes/moonlight-maple-popup-card/) | 27 层高清纸雕单文件立体书贺卡，火漆启封后一镜到底抽出并展开立体画卷，含动态金纹流溪、飞瀑与画外闪烁像素星尘 | 五重景深逐层穿越运镜、自由切景、4 套祝辞模板、自定义寄语链接分享与山溪雅乐开关 |
 | **便利店剖面** | [在线打开](https://tangmou56.github.io/three.jsscene/scenes/convenience-store/) | [`scenes/convenience-store/`](./scenes/convenience-store/) | 白底等距便利店，包含五排货架、双墙冷柜、鲜食柜和双入口，采用卡通光照与细描边 | 拖动旋转、滚轮或双指缩放、复位视角 |
@@ -40,6 +42,8 @@ three.jsscene/
 ├── index.html                        # 场景导航展示页（可直接作为 GitHub Pages 入口）
 ├── README.md
 └── scenes/
+    ├── abyssal-whale-popup-card/     # 深海鲸歌 · Three.js 实时 3D 深海立体书贺卡（单文件离线 HTML）
+    │   └── index.html
     ├── forest-campfire-diorama/      # 暮色杉林篝火与无限分块地图编辑器（单文件 HTML + 源码）
     │   └── index.html
     ├── moonlight-maple-popup-card/   # 月下枫庭 · 27 层立体书贺卡（单文件 HTML）
@@ -123,6 +127,7 @@ npx serve .
 启动后在浏览器访问：
 
 - 场景目录主页：`http://localhost:8080/`
+- 深海鲸歌 · 立体书贺卡：`http://localhost:8080/scenes/abyssal-whale-popup-card/`
 - 月下枫庭 · 立体书贺卡：`http://localhost:8080/scenes/moonlight-maple-popup-card/`
 - 便利店剖面：`http://localhost:8080/scenes/convenience-store/`
 - 樱花街角 7-Eleven：`http://localhost:8080/scenes/sakura-711-diorama/`
