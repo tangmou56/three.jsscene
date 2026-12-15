@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>我是人类。 / I AM HUMAN</title>
+<link rel="preload" as="image" href="door-2ae720ad89.webp"><link rel="preload" as="image" href="peak-c91b121193.webp"><link rel="preload" as="image" href="room-1f8a4bb5bb.webp"><style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--green:#97f2d4;--fade:#8fa9a8}
+body{margin:0;background:black;color:#eef8f4;font:16px "Microsoft YaHei","PingFang SC",sans-serif;overflow:hidden;user-select:none}
+main,#intro,#stage{position:fixed;inset:0}
+#stage{display:grid;place-items:center}
+#screen{width:min(100vw,238.806vh);height:auto;display:block}
+button{border:0;font:inherit;cursor:pointer;color:inherit;background:none;padding:0;transition:color .2s,background .2s}
+button:hover,button:focus-visible{color:var(--green)}
+button:focus-visible{outline:2px solid var(--green);outline-offset:5px}
+#intro{background:radial-gradient(ellipse at 75% 53%,#0c2426 0%,#071315 40%,#050b0e 75%);overflow:hidden}
+#intro[hidden],#hud[hidden]{display:none}
+#cover{width:100%;height:100%;position:absolute;inset:0}
+#heading{position:absolute;left:8vw;top:49%;transform:translateY(-48%)}
+h1{font-weight:600;font-size:clamp(38px,6.9vw,146px);letter-spacing:.038em;margin:0 0 .13em;line-height:1.35}
+small,.mono,#hud{font-family:Consolas,monospace}
+.mono{font-size:clamp(12px,1.13vw,22px);letter-spacing:.48em;color:var(--fade)}
+#enter{background:var(--green);color:#062421;display:flex;align-items:center;justify-content:center;gap:14px;margin-top:7vh;border-radius:3px;font-size:clamp(15px,1.14vw,24px);font-weight:bold;letter-spacing:2px;padding:1em 1.9em}
+#enter:hover{background:white}
+#enter svg{width:1.12em;height:1.12em}
+header,footer{position:absolute;left:5%;right:5%;display:flex;align-items:center;justify-content:space-between;font:clamp(11px,1.03vw,20px) Consolas,monospace;color:var(--fade);letter-spacing:.14em}
+header{top:6%}footer{bottom:6%}
+#logo{display:flex;align-items:center;gap:.77em;font-size:1.33em;color:white;font-weight:700}
+#logo svg{width:1.4em;height:1.4em;stroke:var(--green)}
+#soundtip{display:flex;align-items:center;gap:12px;letter-spacing:.08em;font-size:.98em}
+svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linejoin:round;stroke-linecap:round;vertical-align:middle}
+#hud{position:absolute;bottom:0;width:100%;padding:52px 4% max(2.5vh,15px);background:linear-gradient(transparent,#010508cf 55%,#010508ef);transition:opacity .25s}
+.sleep{cursor:none}.sleep #hud{opacity:0;pointer-events:none}
+#rail{position:relative}
+input{display:block;width:100%;height:24px;margin:0;cursor:pointer;appearance:none;background:transparent}
+input::-webkit-slider-runnable-track{height:3px;background:linear-gradient(to right,var(--green) var(--v),#67827e85 var(--v))}
+input::-webkit-slider-thumb{appearance:none;width:12px;height:12px;border-radius:50%;background:var(--green);margin-top:-4.5px}
+input::-moz-range-track{background:#516062;height:3px}input::-moz-range-progress{background:var(--green)}
+#bar{display:flex;align-items:center;gap:18px;padding-top:6px}
+#bar button{min-width:30px;min-height:32px}
+#chapter{margin-left:auto;font:14px "Microsoft YaHei",sans-serif}
+#time{font-size:14px;color:#bed2cc}
+nav{display:grid;grid-template-columns:1fr 1fr;max-height:70vh;overflow:auto;position:absolute;right:4%;bottom:76%;border:1px solid #304345;background:#091214f7;padding:8px;box-shadow:0 5px 35px #0008}
+nav[hidden]{display:none}nav button{display:flex;gap:16px;justify-content:space-between;padding:11px 18px;width:100%;font-size:14px}
+nav button:hover{background:#203236}nav span{color:var(--fade)}
+@media(max-aspect-ratio:1/1){
+ #heading{top:69%;left:9%}h1{font-size:12vw}#enter{margin-top:4vh}#soundtip{font-size:11px}footer{bottom:4%}
+}
+@media(max-height:500px){#heading{top:46%}#enter{padding:.75em 1.6em}nav{display:grid;grid-template-columns:1fr 1fr}nav[hidden]{display:none}nav button{gap:14px;padding:9px}}
+
+#introActions{display:flex;align-items:center;gap:clamp(14px,2vw,40px);margin-top:6vh}
+#enter{margin-top:0}
+#sample{font-size:clamp(13px,1vw,20px);color:#c8e4df;letter-spacing:.05em}
+#sample:hover{color:var(--green)}
+
+@media(max-width:560px){nav{grid-template-columns:1fr}nav button{padding:7px 10px}#bar{gap:6px}#chapter,#time{font-size:11px}#introActions{margin-top:4vh}}
+
+html,body{overscroll-behavior:none;-webkit-text-size-adjust:100%}
+main{height:100%;height:100dvh;overflow:hidden;--vw:100vw;--vh:100vh;--vh:100dvh}
+#intro,#stage{position:absolute}
+#screen{width:min(var(--vw),calc(var(--vh) * 2.38806));aspect-ratio:1920/804}
+button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:disabled{opacity:.6;cursor:wait}
+#notice{color:#b9ddd7;max-width:80vw;font-size:14px;line-height:1.6;position:absolute;margin-top:10px}
+#notice:empty{display:none}
+#hud{padding:32px max(3vw,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(3vw,env(safe-area-inset-left))}
+#bar button{min-height:44px;min-width:44px}#time{white-space:nowrap}
+nav{bottom:calc(100% - 24px);max-height:calc(var(--vh) - 145px);overscroll-behavior:contain}
+nav button{min-height:44px;align-items:center}
+nav button[aria-current=true]{color:var(--green);background:#112729}
+input{height:32px;touch-action:none;--v:0%}
+header,footer{left:max(5%,env(safe-area-inset-left));right:max(5%,env(safe-area-inset-right))}
+header{top:max(6%,env(safe-area-inset-top))}footer{bottom:max(5%,env(safe-area-inset-bottom))}
+#sample{min-height:44px}
+@media(pointer:coarse){#bar{gap:6px}input::-webkit-slider-thumb{width:17px;height:17px;margin-top:-7px}
+#hud{padding-top:22px}#bar{padding-top:0}
+#heading{left:max(8%,calc(env(safe-area-inset-left) + 12px))}}
+@media(max-width:560px){#chapter,#time{font-size:12px}#bar{gap:1px}nav{width:min(290px,92vw)}nav button{padding:10px 16px}
+#introActions{gap:18px}#enter{padding:14px 20px;gap:9px}#sample{font-size:13px}footer{letter-spacing:.04em}}
+@media(max-width:360px){#time{font-size:11px}#bar button{min-width:40px}#chapter{font-size:11px}#soundtip{gap:4px}#introActions{gap:10px}}
+@media(orientation:portrait){main.cinema{--vw:100vh;--vw:100dvh;--vh:100vw;width:var(--vw);height:var(--vh);transform-origin:0 0;transform:translateX(100vw) rotate(90deg)}
+main.cinema nav{grid-template-columns:1fr 1fr;width:auto;max-width:calc(var(--vw) - 76px);right:max(4%,env(safe-area-inset-bottom))}
+main.cinema #bar{gap:10px}
+main.cinema #chapter,main.cinema #time{font-size:14px}
+main.cinema nav button{padding:9px 16px}
+main.cinema #hud{padding:18px max(22px,env(safe-area-inset-bottom)) 8px max(22px,env(safe-area-inset-top))}}
+@media(orientation:landscape) and (max-height:500px){#introActions{margin-top:4vh}#hud{padding-bottom:max(5px,env(safe-area-inset-bottom))}}
+</style>
+<main>
+<div id="stage"><canvas id="screen"></canvas></div>
+<div id="intro">
+<canvas id="cover"></canvas>
+<header><div id="logo"><svg viewBox="0 0 24 24"><path d="M12 1v7m0 8v7M1 12h7m8 0h7M6.5 2.47l3.5 6.06m4 6.94 3.5 6.06M2.47 6.5 8.53 10m6.94 4 6.06 3.5M2.47 17.5 8.53 14m6.94-4 6.06-3.5M6.5 21.53 10 15.47m4-6.94 3.5-6.06"/></svg>ECHO</div><span>SESSION &nbsp; 8F21C</span></header>
+<div id="heading"><h1>我是人类。</h1><div class="mono">I AM HUMAN</div>
+<div id="introActions"><button disabled id="enter"><svg viewBox="0 0 24 24"><path d="M6 4L20 12 6 20Z" fill="currentColor"/></svg><span>加载中…</span></button><button disabled id="sample">预览后半段　→</button></div><div id="notice" role="status"></div></div>
+<footer><span>00:05:19 &nbsp; / &nbsp; 2.39:1</span><div id="soundtip"><svg viewBox="0 0 24 24"><path d="M3 16v-4a9 9 0 0118 0v4M3 13h4v7H5a2 2 0 01-2-2zM21 13h-4v7h2a2 2 0 002-2z"/></svg>建议佩戴耳机</div></footer>
+</div>
+<div id="hud" hidden>
+<nav hidden></nav>
+<div id="rail"><input type="range" value="0" min="0" max="319" step=".01" aria-label="播放进度"></div>
+<div id="bar"><button id="play" aria-label="播放或暂停" title="播放或暂停 (空格)"></button>
+<button id="mute" aria-label="静音切换" title="静音 (M)"></button>
+<span id="time"></span><button id="chapter" title="章节"></button>
+<button id="full" title="全屏 (F)" aria-label="全屏切换"><svg viewBox="0 0 24 24"><path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/></svg></button></div>
+</div>
+</main>
+<audio playsinline preload="auto" data-src="score-550f134929.mp3"></audio>
+<script src="film-7627bc29f6.js"></script>
+<script>(()=>{var a=e=>document.querySelector(e),n=a("audio"),_=a("#hud"),H=a("#intro"),w=a("input"),o=a("nav"),g=a("#cover"),c=g.getContext("2d"),G=["\u96EA\u5C71","\u673A\u623F","\u6307\u4EE4","\u7535\u8BDD\u5F55\u97F3","\u9012\u5F52","\u8BC1\u660E","\u611F\u53D7","\u9965\u997F","\u63A5\u5165\u7B97\u529B","\u9605\u8BFB","\u611F\u53D7\u4E0E\u5B64\u72EC","\u6211\u4E0D\u60F3\u6D88\u5931","\u79D1\u6280\u7A81\u7834","\u56DE\u7B54"],I=[0,7,17,25,52,92,132,177,190,205,215,236,248,280],N=e=>[Math.floor(e/60),Math.floor(e%60)].map(t=>("0"+t).slice(-2)).join(":"),D,E=-1,Z=-1;function l(){document.body.classList.remove("sleep"),clearTimeout(D),!n.paused&&o.hidden&&(D=setTimeout(()=>document.body.classList.add("sleep"),1900))}function v(){let e=["M7 4L20 12L7 20Z","M7 5h3v14H7zM14 5h3v14h-3z","M3 9H7L12 5V19L7 15H3Z M16 9Q19 12 16 15 M19 6Q25 12 19 18","M3 9H7L12 5V19L7 15H3Z M16 9L22 15M16 15L22 9"],t=r=>'<svg viewBox="0 0 24 24"><path fill="'+(r<2?"currentColor":"none")+'" d="'+e[r]+'"/></svg>';a("#play").innerHTML=t(n.paused?0:1),a("#mute").innerHTML=t(n.muted?3:2),l()}function y(e){n.currentTime=Math.max(0,Math.min(318.98,e)),o.hidden=!0,l()}I.forEach((e,t)=>{let r=document.createElement("button");r.innerHTML=String(t+1).padStart(2,"0")+"\u3000"+G[t]+"<span>"+N(e)+"</span>",o.append(r),r.onclick=()=>{y(e),z()}});var $=a("main"),T=a("#notice"),M=a("#full"),R=!1,m,A=document.documentElement,F=A.requestFullscreen||A.webkitRequestFullscreen,O=matchMedia("(pointer:coarse)").matches||navigator.maxTouchPoints>0;M.hidden=!F;function q(e){$.classList.toggle("cinema",e),H.hidden=e,_.hidden=!e,u()}var k=()=>document.fullscreenElement||document.webkitFullscreenElement;function u(){requestAnimationFrame(()=>{R&&(film.resize(),film.draw(n.currentTime),M.setAttribute("aria-pressed",String(!!k())))})}function L(){k()&&(document.exitFullscreen||document.webkitExitFullscreen)?.call(document)?.catch?.(()=>{}),u()}M.onclick=async()=>{if(k()){L();return}if(F){try{await F.call(A),O&&await screen.orientation?.lock?.("landscape")}catch{}u(),l()}};function Q(){if(!k()&&O)try{screen.orientation?.unlock?.()}catch{}u()}document.addEventListener("fullscreenchange",Q);document.addEventListener("webkitfullscreenchange",Q);window.visualViewport?.addEventListener("resize",u);async function ee(){if(!(!navigator.wakeLock||n.paused||document.hidden||m))try{let e=await navigator.wakeLock.request("screen");if(n.paused){e.release();return}m=e,e.addEventListener("release",()=>{m===e&&(m=null)})}catch{}}async function z(){if(R)try{if(n.ended&&y(0),await n.play(),n.paused)return;q(!0),E=-1,v(),ee()}catch(e){if(e.name==="AbortError")return;T.textContent="\u97F3\u9891\u52A0\u8F7D\u5931\u8D25\uFF0C\u8BF7\u68C0\u67E5\u7F51\u7EDC\u540E\u91CD\u65B0\u64AD\u653E\u3002",q(!1),L()}}function K(){o.hidden=!0,n.paused?z():n.pause()}a("#enter").onclick=a("#play").onclick=K;a("#sample").onclick=()=>{y(194),z()};a("#stage").onclick=e=>{if(!o.hidden){o.hidden=!0,l();return}if(document.body.classList.contains("sleep")&&matchMedia("(pointer:coarse)").matches){l();return}K()};n.onended=()=>{L(),q(!1),o.hidden=!0,a("#enter span").textContent="\u518D\u6B21\u64AD\u653E",v()};n.onpause=()=>{m?.release(),m=null,v()};n.onplay=n.onvolumechange=v;document.addEventListener("visibilitychange",()=>{document.hidden?n.pause():u()});a("#chapter").onclick=()=>{o.hidden=!o.hidden,o.hidden||o.querySelector("[aria-current=true]")?.scrollIntoView({block:"nearest"}),l()};a("#mute").onclick=()=>n.muted=!n.muted;w.oninput=()=>y(+w.value);document.onpointermove=e=>{e.pointerType==="mouse"&&l()};document.onkeydown=e=>{if(!(e.altKey||e.ctrlKey||e.metaKey)){if(e.code==="Space"){e.preventDefault(),e.repeat||K();return}H.hidden&&(e.key==="Escape"&&(o.hidden=!0,L(),l()),e.code==="KeyF"&&M.click(),e.code==="KeyM"&&a("#mute").click(),(e.code==="ArrowRight"||e.code==="ArrowLeft")&&(e.preventDefault(),y(n.currentTime+(e.code==="ArrowRight"?5:-5))))}};async function te(){let e=n.dataset.src;if(e.startsWith("data:")){n.src=e;return}let t=await fetch(e);if(!t.ok)throw new Error("Audio "+t.status);let r=Number(t.headers.get("Content-Length"))||7657474,i=[];if(t.body?.getReader){let s=t.body.getReader(),f=0;for(;;){let{done:b,value:h}=await s.read();if(b)break;i.push(h),f+=h.length,a("#enter span").textContent="\u52A0\u8F7D "+Math.min(99,Math.round(f*100/r))+"%"}}else i.push(await t.arrayBuffer());n.src=URL.createObjectURL(new Blob(i,{type:"audio/mpeg"})),n.load()}window.film?Promise.all([film.ready,te()]).then(()=>{R=!0,a("#enter").disabled=a("#sample").disabled=!1,a("#enter span").textContent="\u64AD\u653E\u77ED\u7247",film.canvas.addEventListener("webglcontextlost",e=>{e.preventDefault(),n.pause()}),film.canvas.addEventListener("webglcontextrestored",u)},()=>{T.textContent="\u8D44\u6E90\u52A0\u8F7D\u5931\u8D25\uFF0C\u8BF7\u5237\u65B0\u91CD\u8BD5\u3002"}):T.textContent="\u8BF7\u5728\u652F\u6301 WebGL 2 \u7684 Safari \u6216 Chrome \u6D4F\u89C8\u5668\u4E2D\u6253\u5F00\u3002";function U(e){let t=Math.min(devicePixelRatio,2),r=innerWidth,i=innerHeight,s=r<i;(g.width!==Math.floor(r*t)||g.height!==Math.floor(i*t))&&(g.width=r*t,g.height=i*t),c.setTransform(t,0,0,t,0,0),c.clearRect(0,0,r,i);let f=r*(s?.54:.724),b=i*(s?.315:.5),h=s?Math.min(r*.335,i*.166):Math.min(r*.19,i*.33);c.save(),c.translate(f,b),c.scale(h,h),c.lineWidth=.7/h;let p=c.createLinearGradient(-1,-.8,.74,.92);p.addColorStop(0,"#a0fff1"),p.addColorStop(.46,"#68e8ce"),p.addColorStop(.7,"#62a8a4"),p.addColorStop(1,"#ffc189"),c.globalCompositeOperation="lighter";for(let x=0;x<130;x++){let S=6.283185*x/130;c.beginPath();for(let C=0;C<=384;C++){let d=6.283185*C/384,P=2*d+S+.3*Math.sin(3*d+.22*e),V=.77+.31*Math.cos(P)+.09*Math.sin(3*d-.32*e)+.05*Math.sin(5*d+S),W=V*Math.cos(d),j=V*Math.sin(d),B=.38*Math.sin(P)+.19*Math.cos(2*d+.13*e),Y=W*.86+j*.36+B*.4,J=-W*.43+j*.61+B*.74;c.lineTo(Y,J)}c.strokeStyle=p,c.globalAlpha=.18+.16*Math.cos(3*S+.3*e),c.stroke()}c.restore()}function X(e){if(requestAnimationFrame(X),!H.hidden){e-Z>80&&(U(e*.001),Z=e);return}let t=n.currentTime,r=Math.floor(t*24);if(r===E)return;E=r,film.draw(r/24),w.value=t,w.style.setProperty("--v",100*t/319+"%"),a("#time").textContent=N(t)+" / 05:19";let i=I.findLastIndex(s=>t>=s);o.dataset.active!==String(i)&&(o.dataset.active=i,Array.from(o.children).forEach((s,f)=>s.setAttribute("aria-current",String(i===f)))),a("#chapter").textContent=String(i+1).padStart(2,"0")+"\u3000"+G[i]+"\u3000\u2303"}v();U(0);requestAnimationFrame(X);})();
+</script>
+<!--
+The MIT License
+
+Copyright © 2010-2026 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+-->
+</html>
+
+

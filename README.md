@@ -5,6 +5,7 @@
 ## 在线浏览（GitHub Pages）
 
 - **场景总览主页**：https://tangmou56.github.io/three.jsscene/
+- [**我是人类。**](https://tangmou56.github.io/three.jsscene/scenes/i-am-human/) · 5 分 19 秒的实时 Three.js 科幻短片
 - [**烬石工坊 · 地牢与森林地图编辑器**](https://tangmou56.github.io/three.jsscene/scenes/emberstone/)
 - **深海鲸歌 · 3D 立体书贺卡（Abyssal Whale Song Pop-Up Card）**：https://tangmou56.github.io/three.jsscene/scenes/abyssal-whale-popup-card/
 - **暮色杉林篝火（Twilight Forest Campfire & Map Editor）**：https://tangmou56.github.io/three.jsscene/scenes/forest-campfire-diorama/
@@ -23,6 +24,7 @@
 
 | 场景 | 在线预览 | 目录 | 简介 | 交互特性 |
 | :--- | :--- | :--- | :--- | :--- |
+| **我是人类。** | [在线播放](https://tangmou56.github.io/three.jsscene/scenes/i-am-human/) | [源码](scenes/i-am-human/source/) | 冰封超算中心里的 AI 自我追问 | 手机横屏、章节跳转、全屏 |
 | 烬石工坊 | [在线预览](https://tangmou56.github.io/three.jsscene/scenes/emberstone/) | [emberstone](scenes/emberstone/) | 地牢与森林地图编辑器 | 面元化、像素调色、天气、网页试玩和 GLB 导出 |
 | **深海鲸歌 · 立体书贺卡** | [在线打开](https://tangmou56.github.io/three.jsscene/scenes/abyssal-whale-popup-card/) | [`scenes/abyssal-whale-popup-card/`](./scenes/abyssal-whale-popup-card/) | 基于 Three.js r187 的实时 3D 深海立体书贺卡，100% 程序化仰视剪纸水波穹顶与 9 道双层立体八棱光柱，融合沉没古城、180 条摆尾鱼群、阵发细密气泡、双鳍划动座头鲸与摇曳水生植物 | 信封一镜到底拆封、五重景深 6 镜头平稳自动巡游、4 套深海祝辞预设、实时定制文案/火漆印并生成 `#card=` 分享链接、纯 Web Audio 深海声景（单文件离线运行） |
 | **暮色杉林篝火** | [在线打开](https://tangmou56.github.io/three.jsscene/scenes/forest-campfire-diorama/) | [`scenes/forest-campfire-diorama/`](./scenes/forest-campfire-diorama/) | 像素手绘质感暮色杉林篝火等轴箱庭，含动态篝火火星、4 种时段与雨雪天气，并内置无限空间增量分块笔刷地图编辑器 | 衍生地形自动外扩非重复随机林崖边界、水域柔和过渡岸坡/道路/墓地/花丛/遗迹笔刷、3D 实体批注、本地存档及 JSON/GLB/PNG 导出（单文件离线运行） |
@@ -44,6 +46,7 @@ three.jsscene/
 ├── index.html                        # 场景导航展示页（可直接作为 GitHub Pages 入口）
 ├── README.md
 └── scenes/
+    ├── i-am-human/                  # 我是人类。及可构建源码
     ├── emberstone/                  # 烬石工坊
     │   ├── index.html
     │   └── source/

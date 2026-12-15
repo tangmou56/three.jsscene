@@ -1,0 +1,15 @@
+{
+  "dependencies": {
+    "esbuild": "0.28.2",
+    "playwright-core": "1.66.0",
+    "three": "0.187.0",
+    "ws": "8.23.2",
+    "sharp": "0.35.6"
+  },
+  "scripts": {
+    "build": "node build.cjs",
+    "render": "node export.cjs render",
+    "score": "node wave.cjs && node score.cjs",
+    "deploy": "npx wrangler@4 pages deploy dist --project-name echo-iamhuman --branch main"
+  }
+}
