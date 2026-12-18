@@ -1,0 +1,83 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>雨停以前 · 暴雨重制版</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;background:#02070d;color:#fff7e9;font-family:"Microsoft YaHei",sans-serif;user-select:none;overflow:hidden;touch-action:none;display:grid;place-items:center;height:100dvh}
+#game{width:min(100vw,177.77778dvh);aspect-ratio:16/9;position:relative;isolation:isolate;container-type:inline-size;overflow:hidden;background:#07101b;--ice:#78effa;--sun:#ffdb58;--red:#ff4948}
+canvas,#menu,#load,#touch{position:absolute;inset:0;width:100%;height:100%}#load{z-index:10;display:grid;place-items:center;background:#0a1522;font:bold 2.2cqw monospace;letter-spacing:.3em}
+button{color:inherit;font:inherit;border:0;cursor:pointer;background:none;padding:0;touch-action:manipulation}button:focus-visible{outline:2px solid white;outline-offset:3px}
+#menu{background:linear-gradient(90deg,#020914dd,#020a1680 33%,transparent 70%),linear-gradient(0deg,#050d1ae6,transparent 25%);display:flex;justify-content:center;flex-direction:column;padding:0 6.5%;pointer-events:auto}
+#menu.veil{background:linear-gradient(90deg,#040c18f5,#030914d4 45%,#05122285)}[hidden]{display:none!important}
+#menu:empty{display:none}h1,h2,p{margin:0}h1{font-size:8.85cqw;line-height:1.2;font-weight:1000;letter-spacing:-.08em;transform:skew(-10deg);text-shadow:.22cqw .23cqw #002d46,-.18cqw -.12cqw #fa3f48,.42cqw .34cqw #040a15;-webkit-text-stroke:.09cqw;position:relative;left:-.4cqw}
+h2{font-weight:900;letter-spacing:-.04em;font-size:4.1cqw;line-height:1.15;transform:skew(-7deg);margin:.6cqw 0 1.7cqw}
+.label{display:inline-flex;align-items:center;font-size:1.12cqw;letter-spacing:.18em;font-weight:bold;gap:1cqw;color:var(--ice)}.label strong{background:var(--sun);padding:.12cqw .58cqw;color:#09172a;font:900 1.15cqw monospace;letter-spacing:.02em;transform:skew(-8deg)}
+.sub{letter-spacing:.42em;font-size:1.6cqw;margin:.3cqw 0 3.9cqw;font-weight:700}
+.items{display:flex;flex-direction:column;gap:.42cqw;width:27cqw}.items button{display:flex;justify-content:space-between;line-height:1.12;align-items:center;text-align:left;min-height:3.7cqw;background:linear-gradient(90deg,#071627eb,#0c2233a1);border-left:.24cqw solid #6bcbd2;padding:.72cqw 1.2cqw;font-size:1.42cqw;font-weight:bold;letter-spacing:.13em;transition:transform .1s}
+.items button i{font:600 1.06cqw monospace;letter-spacing:.05em;opacity:.8}
+.items button.sel,.items button:hover{color:#041322;background:var(--sun);transform:translateX(.66cqw) skew(-6deg);border-color:#fffadd;clip-path:polygon(0 0,100% 0,100% 70%,96% 100%,0 100%)}
+.bottom{position:absolute;bottom:1.5cqw;left:6.5%;right:4%;display:flex;justify-content:space-between;align-items:end;font-size:1.02cqw;letter-spacing:.07em;color:#bed3dd;line-height:1.6;text-shadow:1px 1px 3px black}
+.note{position:absolute;left:41%;width:47%;max-height:42cqw;display:grid;gap:1.1cqw;font-size:1.34cqw;line-height:1.7;color:#e0ebf5;padding:2cqw 2.5cqw;background:#041221d9;border-top:.2cqw solid #83e3ee}
+.note b{color:var(--sun)}.note h3{margin:0;color:var(--ice);font-size:1.55cqw;letter-spacing:.08em}
+#tools{position:absolute;top:1.2cqw;right:1.5cqw;display:flex;gap:.5cqw;z-index:4}#tools button,.pad{background:#051223bb;color:#d3edf4;font:bold 1.1cqw monospace;padding:.56cqw .85cqw;border:1px solid #74a2b960}
+#tools button:hover{background:#183249;color:white}#hud{pointer-events:none}#touch{pointer-events:none}.pad{position:absolute;right:2cqw;bottom:6cqw;width:7.5cqw;height:7.5cqw;border-radius:50%;pointer-events:auto;font-size:1.6cqw}
+#stick{position:absolute;left:6cqw;bottom:6cqw;width:14cqw;height:14cqw;border-radius:50%;border:1px solid #fff5;background:#10294555}
+#knob{position:absolute;width:40%;height:40%;left:30%;top:30%;border-radius:50%;background:#b3f7ff55}
+@media (pointer:coarse){#tools button{font-size:1.5cqw;padding:.7cqw 1cqw}.items button{min-height:4.2cqw}}
+#tools.cinema{opacity:0;transition:opacity .4s}#tools.cinema:hover,#tools.cinema:focus-within,#tools.cinema.visible{opacity:1}#menu{background:linear-gradient(90deg,#030b17ec,#06122088 28%,#06132100 64%),linear-gradient(0deg,#030b18f2,transparent 23%);padding-left:6.65%}
+#menu:not(.veil) .items{width:23.6cqw;gap:.25cqw}
+.items button{background:linear-gradient(90deg,#091525eb,#09203955);border-left:.18cqw solid #599bb8a6;border-bottom:1px solid #94daff27}
+.items button.sel,.items button:hover{background:linear-gradient(105deg,#ffec75,#ffc645);border-color:#fff4a7;color:#08152a}
+h1{font-size:8.3cqw;line-height:1.12;letter-spacing:-.085em;margin:.7cqw 0;transform:skew(-12deg) rotate(-3deg);transform-origin:bottom left;text-shadow:.13cqw .17cqw #0a3146,-.19cqw -.09cqw #ff454d,.32cqw .34cqw #040a15}
+h1:after{content:"";position:absolute;left:0;bottom:1%;width:35cqw;background:linear-gradient(90deg,#ff574e,#78eafa 55%,transparent 100%);height:.19cqw;clip-path:polygon(0 60%,100% 0,94% 90%,4% 100%)}
+.sub{margin:0 0 2.9cqw .38cqw;color:#f4f4ea;font-weight:bold;font-size:1.35cqw;letter-spacing:.6em}
+#menu:not(.veil) .label{margin:0 0 2.15cqw .8cqw;font:600 1.06cqw "Microsoft YaHei";letter-spacing:.24em}
+#menu:not(.veil) .label strong{background:#67e5f0}
+.bottom{font-size:.96cqw;color:#b4d2e2}
+#tools{transition:opacity .3s}
+#tools button{background:#06112380;border:0;color:#c2d7e1}
+#tools.cinema button{pointer-events:none}
+#tools.cinema:hover button,#tools.cinema.visible button{pointer-events:auto}
+@media (prefers-reduced-motion:no-preference){#menu:not(.veil) h1{animation:in .65s ease-out}#menu:not(.veil) .items{animation:arr .8s ease-out}@keyframes in{0%{opacity:0;letter-spacing:.04em;filter:blur(4px)}100%{opacity:1;letter-spacing:-.085em}}@keyframes arr{0%,25%{opacity:0;transform:translateY(1cqw)}100%{opacity:1;transform:none}}}
+.bottom{bottom:2.05cqw}
+#timeline{position:absolute;inset:auto 0 0;z-index:6;display:flex;gap:.95cqw;align-items:center;justify-content:space-between;height:1.8cqw;padding:0 1.4cqw;background:linear-gradient(0deg,#030c18eb,transparent);pointer-events:auto;color:#c4e5f1;font:bold .88cqw Consolas,monospace;font-variant-numeric:tabular-nums;touch-action:none;cursor:pointer;text-shadow:0 1px 3px #010814;--at:0%;--peek:0%;--thick:max(2px,.19cqw)}
+#timeline:focus-visible{outline:1px solid var(--ice);outline-offset:-2px}
+#timeline:is(:hover,:focus-visible,.drag){--thick:max(4px,.32cqw);color:white;background:linear-gradient(0deg,#020a16f7,#030d1cb0,transparent)}
+#rail{position:relative;flex:1;display:flex;align-items:center;height:100%}
+#rail:before,#fill{content:"";height:var(--thick);background:#517184aa;position:absolute;left:0;width:100%;transition:height .15s}
+#fill{background:linear-gradient(90deg,#2296be,#6ffff8);box-shadow:0 0 .45cqw #23e5fa80;width:var(--at)}
+#grip,#rail i{position:absolute;left:var(--at);transform:translateX(-50%) rotate(45deg);width:.57cqw;height:.57cqw;background:var(--sun);box-shadow:0 0 .5cqw #ffcf4a}
+#rail i{width:.36cqw;height:.36cqw;background:#bfe9ff;box-shadow:0 0 0 1px #06162e}
+#timeline:is(:hover,:focus-visible,.drag) #grip{width:.82cqw;height:.82cqw;border:1px solid white}
+#peek{display:none;left:var(--peek);position:absolute;width:1px;height:.95cqw;background:#fff}
+#seekTip{display:none;position:absolute;bottom:calc(100% + .3cqw);left:clamp(10cqw,var(--peek),100% - 10cqw);transform:translateX(-50%);background:#041424f5;box-shadow:0 .12cqw 1cqw #0009;border-bottom:.15cqw solid var(--ice);font:bold 1.1cqw "Microsoft YaHei",sans-serif;white-space:nowrap;padding:.56cqw 1cqw;letter-spacing:.06em}
+#seekTip b{color:var(--sun);font:700 1.2cqw Consolas,monospace;margin-right:.85cqw}
+#timeline:is(.over,.drag) :is(#peek,#seekTip){display:block}
+#timeline.drag #fill{background:linear-gradient(90deg,#3aafce,#ffdc56)}
+@media(pointer:coarse){#timeline{font-size:1.15cqw}#timeline:before{content:"";position:absolute;inset:-1.3cqw 0 0}#timeline #grip{width:.86cqw;height:.86cqw}#seekTip{font-size:1.6cqw}#seekTip b{font-size:1.7cqw}}
+</style><style>
+.load-card{width:min(76%,480px);font:400 clamp(13px,2cqw,17px) "Microsoft YaHei",sans-serif;letter-spacing:0;text-align:left;color:#e3effc}
+.load-kicker{font-size:.73em;letter-spacing:.18em;color:#90e3f9;margin-bottom:12px}
+#load-title{font-size:1.45em;font-weight:700;margin-bottom:22px}
+.load-reading{display:flex;justify-content:space-between;gap:12px;font-variant-numeric:tabular-nums;color:#c0d4e8}
+#load-progress{appearance:none;width:100%;height:8px;margin-top:9px;border:0;border-radius:4px;background:#213749;color:#79def5;overflow:hidden}
+#load-progress::-webkit-progress-bar{background:#213749}
+#load-progress::-webkit-progress-value{background:linear-gradient(90deg,#4da5d6,#9ce6f8)}
+#load-progress::-moz-progress-bar{background:#79def5}
+#load-retry{margin-top:18px;background:#e3effc;color:#071322;border:0;border-radius:4px;padding:8px 14px;cursor:pointer;font:inherit}
+</style></head><body>
+<div id="game"><canvas id="world"></canvas><canvas id="hud" width="1440" height="810"></canvas>
+<div id="touch" hidden><div id="stick"><div id="knob"></div></div><button class="pad" id="flash">闪</button><button class="pad" style="right:11cqw;bottom:4cqw" id="slow">慢</button><button class="pad" style="right:3cqw;bottom:15cqw" id="shock">电</button></div>
+<div id="menu"></div>
+<div id="tools"><button id="pause" hidden>Ⅱ</button><button id="sound">声 70%</button><button id="full">全屏 ⛶</button></div>
+<div id="timeline" hidden role="slider" tabindex="0" aria-label="全曲进度，拖动跳转，左右键调整五秒" aria-valuemin="0" aria-valuemax="638" aria-valuenow="0">
+<span id="elapsed">00:00</span><div id="rail"><div id="fill"></div><div id="grip"></div><div id="peek"></div><div id="seekTip"><b id="tipTime"></b><span id="tipName"></span></div></div><span>10:38</span></div>
+<div id="load" aria-labelledby="load-title">
+ <section class="load-card">
+  <div class="load-kicker">第七站 / 接入中</div>
+  <div id="load-title">正在连接游戏</div>
+  <div class="load-reading"><span id="load-hint" aria-live="polite">正在读取资源清单</span><span id="load-count">0%</span></div>
+  <progress id="load-progress" max="100" value="0" aria-label="游戏资源加载进度"></progress>
+  <button id="load-retry" type="button" onclick="location.reload()" hidden>重新加载</button>
+ </section>
+</div>
+</div><audio preload="auto" id="song" ></audio>
+<script src="assets/game-611117efd2.js" onerror="document.getElementById('load-title').textContent='连接中断';document.getElementById('load-hint').textContent='游戏脚本暂时无法下载。';document.getElementById('load-retry').hidden=false"></script></body></html>

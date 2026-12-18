@@ -6,6 +6,7 @@
 
 - **场景总览主页**：https://tangmou56.github.io/three.jsscene/
 - [**圣父 · 断祷**](https://tangmou56.github.io/three.jsscene/scenes/sanctus-pater/) · 哥特恐怖横版首领战
+- [**雨停以前 · 暴雨重制版**](https://tangmou56.github.io/three.jsscene/scenes/rain-vii/) · 三阶段节奏弹幕与电影式片尾
 - [**我是人类。**](https://tangmou56.github.io/three.jsscene/scenes/i-am-human/) · 5 分 19 秒的实时 Three.js 科幻短片
 - [**烬石工坊 · 地牢与森林地图编辑器**](https://tangmou56.github.io/three.jsscene/scenes/emberstone/)
 - **深海鲸歌 · 3D 立体书贺卡（Abyssal Whale Song Pop-Up Card）**：https://tangmou56.github.io/three.jsscene/scenes/abyssal-whale-popup-card/
@@ -26,6 +27,7 @@
 | 场景 | 在线预览 | 目录 | 简介 | 交互特性 |
 | :--- | :--- | :--- | :--- | :--- |
 | **圣父 · 断祷** | [在线游玩](https://tangmou56.github.io/three.jsscene/scenes/sanctus-pater/) | [sanctus-pater](scenes/sanctus-pater/) | 哥特恐怖横版首领战 | 三档难度、三种近战武器、多结局 |
+| **雨停以前** | [在线游玩](https://tangmou56.github.io/three.jsscene/scenes/rain-vii/) | [源码](scenes/rain-vii/source/) | 三阶段节奏弹幕与电影式片尾 | 音乐同步、全曲进度条、加载进度 |
 | **我是人类。** | [在线播放](https://tangmou56.github.io/three.jsscene/scenes/i-am-human/) | [源码](scenes/i-am-human/source/) | 冰封超算中心里的 AI 自我追问 | 手机横屏、章节跳转、全屏 |
 | 烬石工坊 | [在线预览](https://tangmou56.github.io/three.jsscene/scenes/emberstone/) | [emberstone](scenes/emberstone/) | 地牢与森林地图编辑器 | 面元化、像素调色、天气、网页试玩和 GLB 导出 |
 | **深海鲸歌 · 立体书贺卡** | [在线打开](https://tangmou56.github.io/three.jsscene/scenes/abyssal-whale-popup-card/) | [`scenes/abyssal-whale-popup-card/`](./scenes/abyssal-whale-popup-card/) | 基于 Three.js r187 的实时 3D 深海立体书贺卡，100% 程序化仰视剪纸水波穹顶与 9 道双层立体八棱光柱，融合沉没古城、180 条摆尾鱼群、阵发细密气泡、双鳍划动座头鲸与摇曳水生植物 | 信封一镜到底拆封、五重景深 6 镜头平稳自动巡游、4 套深海祝辞预设、实时定制文案/火漆印并生成 `#card=` 分享链接、纯 Web Audio 深海声景（单文件离线运行） |
@@ -49,6 +51,7 @@ three.jsscene/
 ├── README.md
 └── scenes/
     ├── sanctus-pater/               # 圣父 · 断祷（单文件离线游戏）
+    ├── rain-vii/                    # 雨停以前及可构建源码
     ├── i-am-human/                  # 我是人类。及可构建源码
     ├── emberstone/                  # 烬石工坊
     │   ├── index.html
